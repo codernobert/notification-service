@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<!--    parent-->
+	<parent>
+		<groupId>com.safaricom.dxl</groupId>
+		<artifactId>dxl-webflux-starter-parent</artifactId>
+		<version>1.4.7</version>
+		<relativePath/>
+	</parent>
+	<groupId>com.safaricom.dxl</groupId>
+	<artifactId>ms-enewspaper-notification</artifactId>
+	<version>1.0.0</version>
+	<name>ms-enewspaper-notification</name>
+	<description>DXL Framework Spring Boot Application</description>
+	<properties>
+		<sonar.exclusions>
+			**/model/**/*.java,
+			**/exception/*,
+			**/repository/*,
+			**/controller/*,
+			**/security/*,
+			**/utils/*,
+			**/config/*,
+			**/service/**/*.java
+		</sonar.exclusions>
+		<sonar.coverage.exclusions>
+			**/MsEnewspaperNotificationApplication.java,
+			**/model/**/*.java,
+			**/exception/*,
+			**/repository/*,
+			**/controller/*,
+			**/security/*,
+			**/utils/*,
+			**/config/*,
+			**/service/**/*.java
+		</sonar.coverage.exclusions>
+	</properties>
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>io.netty</groupId>
+				<artifactId>netty-bom</artifactId>
+				<version>4.1.125.Final</version> <!-- patched version -->
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+	<dependencies>
+		<!--        Dataabse-->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-r2dbc</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.r2dbc</groupId>
+			<artifactId>r2dbc-pool</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.r2dbc</groupId>
+			<artifactId>r2dbc-postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>io.netty</groupId>
+			<artifactId>netty-codec-http2</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.netty</groupId>
+			<artifactId>netty-handler</artifactId>
+		</dependency>
+
+
+	</dependencies>
+
+
+	<!--repositories-->
+	<repositories>
+		<repository>
+			<id>dxl-releases</id>
+			<name>safaricom-dxl-releases</name>
+			<url>https://jfrog.safaricom.co.ke/artifactory/dxl-releases/</url>
+		</repository>
+		<repository>
+			<id>dxl-snapshots</id>
+			<name>safaricom-dxl-snapshot</name>
+			<url>https://jfrog.safaricom.co.ke/artifactory/dxl-snapshot/</url>
+		</repository>
+	</repositories>
+</project>
